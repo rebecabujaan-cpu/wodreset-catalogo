@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Interactivo | Wodreset</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 font-sans min-h-screen flex flex-col selection:bg-zinc-900 selection:text-white">
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-zinc-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('home')">
+                <span class="text-2xl font-black tracking-wider uppercase text-zinc-900">WOD<span class="text-zinc-500">RESET</span></span>
+                <span class="text-xs bg-zinc-100 text-zinc-700 border border-zinc-200 px-2.5 py-0.5 rounded-full font-medium">Catálogo Textil & Equipamiento</span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <button onclick="showPage('home')" class="hover:text-zinc-600 transition-colors">Inicio</button>
+                <button onclick="showPage('catalog')" class="hover:text-zinc-600 transition-colors">Catálogo</button>
+                <button onclick="showPage('contact')" class="hover:text-zinc-600 transition-colors">Personalización & Contacto</button>
+            </nav>
+            <div>
+                <button onclick="showPage('contact')" class="bg-zinc-900 hover:bg-zinc-800 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Solicitar Presupuesto
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR DE PÁGINAS -->
+    <main class="flex-grow">
+
+        <!-- 1. PÁGINA DE INICIO -->
+        <section id="page-home" class="page-section">
+            <div class="hero-bg py-28 px-4 text-center">
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <span class="text-zinc-200 font-bold tracking-widest uppercase text-xs bg-zinc-900/60 px-4 py-1.5 rounded-full border border-white/20">Equipamiento Oficial para Boxes y Atletas</span>
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white">Lleva la identidad de tu marca al siguiente nivel</h1>
+                    <p class="text-zinc-200 text-lg leading-relaxed">Descubre nuestra selección exclusiva de textiles ecológicos, mochilas tácticas y ropa técnica de alta durabilidad (JHK & TopTex) listos para personalizar con tu logotipo.</p>
+                    <div class="flex flex-wrap justify-center gap-4 pt-4">
+                        <button onclick="showPage('catalog')" class="bg-white hover:bg-zinc-100 text-zinc-900 font-bold px-8 py-3.5 rounded-xl transition-all shadow-xl flex items-center gap-2">
+                            Ver Catálogo Interactivo <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="showPage('contact')" class="bg-zinc-900/80 hover:bg-zinc-900 text-white font-bold px-8 py-3.5 rounded-xl transition-all border border-zinc-700 backdrop-blur-sm">
+                            Personalización Gráfica
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Características destacadas -->
+            <div class="max-w-7xl mx-auto px-4 py-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white border border-zinc-200 p-8 rounded-2xl shadow-xs">
+                        <div class="w-12 h-12 bg-zinc-100 text-zinc-900 rounded-xl flex items-center justify-center text-xl mb-4 font-bold"><i class="fa-solid fa-shirt"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-zinc-900">Marcas de Calidad</h3>
+                        <p class="text-zinc-600 text-sm">Prendas seleccionadas de fabricantes líderes como JHK y TopTex, garantizando gramajes óptimos y comfort para WODs intensos.</p>
+                    </div>
+                    <div class="bg-white border border-zinc-200 p-8 rounded-2xl shadow-xs">
+                        <div class="w-12 h-12 bg-zinc-100 text-zinc-900 rounded-xl flex items-center justify-center text-xl mb-4 font-bold"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-zinc-900">Personalización Integral</h3>
+                        <p class="text-zinc-600 text-sm">Serigrafía, transfer, bordado, impresión digital y DTF adaptados específicamente a las necesidades de tu box.</p>
+                    </div>
+                    <div class="bg-white border border-zinc-200 p-8 rounded-2xl shadow-xs">
+                        <div class="w-12 h-12 bg-zinc-100 text-zinc-900 rounded-xl flex items-center justify-center text-xl mb-4 font-bold"><i class="fa-solid fa-leaf"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-zinc-900">Opciones Ecorresponsables</h3>
+                        <p class="text-zinc-600 text-sm">Modelos con certificaciones GOTS, GRS y OEKO-TEX, fabricados con algodón orgánico y poliéster reciclado post-consumer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PÁGINA DE CATÁLOGO -->
+        <section id="page-catalog" class="page-section hidden max-w-7xl mx-auto px-4 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b border-zinc-200 pb-6">
+                <div>
+                    <h2 class="text-3xl font-black text-zinc-900">Catálogo de Productos</h2>
+                    <p class="text-zinc-600 text-sm mt-1">Explora la gama completa de textil y accesorios disponibles para Wodreset.</p>
+                </div>
+                <!-- Filtros -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProducts('all')" class="filter-btn active-filter px-4 py-2 rounded-lg bg-zinc-900 text-white text-sm font-semibold transition-all">Todos</button>
+                    <button onclick="filterProducts('mochilas')" class="filter-btn px-4 py-2 rounded-lg bg-white hover:bg-zinc-100 text-zinc-700 text-sm font-semibold transition-all border border-zinc-200">Mochilas & Bolsos</button>
+                    <button onclick="filterProducts('camisetas')" class="filter-btn px-4 py-2 rounded-lg bg-white hover:bg-zinc-100 text-zinc-700 text-sm font-semibold transition-all border border-zinc-200">Camisetas</button>
+                    <button onclick="filterProducts('pantalones')" class="filter-btn px-4 py-2 rounded-lg bg-white hover:bg-zinc-100 text-zinc-700 text-sm font-semibold transition-all border border-zinc-200">Pantalones & Shorts</button>
+                </div>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Se inyecta por JavaScript -->
+            </div>
+        </section>
+
+        <!-- VISTA DE DETALLE DE PRODUCTO -->
+        <section id="page-detail" class="page-section hidden max-w-5xl mx-auto px-4 py-12">
+            <button onclick="showPage('catalog')" class="text-zinc-900 hover:text-zinc-600 font-semibold mb-6 flex items-center gap-2 text-sm">
+                <i class="fa-solid fa-arrow-left"></i> Volver al catálogo
+            </button>
+            <div id="product-detail-content" class="bg-white border border-zinc-200 rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-10 shadow-xs">
+                <!-- Contenido dinámico de detalle -->
+            </div>
+        </section>
+
+        <!-- 3. PÁGINA FINAL / CONTACTO Y PERSONALIZACIÓN -->
+        <section id="page-contact" class="page-section hidden max-w-4xl mx-auto px-4 py-16">
+            <div class="bg-white border border-zinc-200 rounded-3xl p-8 sm:p-12 shadow-xl">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <h2 class="text-3xl font-black text-zinc-900 mb-3">Personalización Gráfica & Contacto</h2>
+                    <p class="text-zinc-600 text-sm">¿Tienes un box de CrossFit o una comunidad? Cuéntanos tu idea de diseño, indícanos las referencias que te interesan y nos pondremos en contacto contigo rápidamente.</p>
+                </div>
+
+                <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-2">Nombre o Razón Social</label>
+                            <input type="text" required class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-zinc-900 transition-colors" placeholder="Ej. Wodreset Box">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-2">Correo Electrónico</label>
+                            <input type="email" required class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-zinc-900 transition-colors" placeholder="contacto@tuclub.com">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-2">Teléfono de Contacto</label>
+                            <input type="tel" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-zinc-900 transition-colors" placeholder="+34 600 000 000">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-2">Técnica de Personalización Deseada</label>
+                            <select class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-zinc-900 transition-colors">
+                                <option>Serigrafía</option>
+                                <option>Bordado</option>
+                                <option>Transfer / DTF</option>
+                                <option>Impresión Digital</option>
+                                <option>Sin personalizar (Solo prenda)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-2">Detalles del Pedido o Proyecto Gráfico</label>
+                        <textarea rows="4" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:border-zinc-900 transition-colors" placeholder="Indica cantidades aproximadas, referencias de producto y dónde quieres ubicar tu logotipo..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-4 rounded-xl transition-all shadow-md text-center">
+                        Enviar Solicitud a Wodreset
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-zinc-200 mt-20 py-8 text-center text-zinc-500 text-sm">
+        <p>&copy; 2026 Wodreset. Todos los derechos reservados. Catálogo basado en colecciones oficiales JHK & TopTex.</p>
+    </footer>
+
+    <!-- SCRIPT DE DATOS E INTERACTIVIDAD -->
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "NS109 - Mochila ecorresponsable unisex",
+                category: "mochilas",
+                brand: "Native Spirit (TopTex)",
+                price: "24.03 €",
+                weight: "180 g/m²",
+                desc: "100% poliéster reciclado post-consumer. Poliéster 600D. Talla única. Capacidad: 26L. Tejido con revestimiento. Mochila versátil con múltiples bolsillos.",
+                img: "https://cdn.toptex.com/pictures/NS109_2026.jpg",
+                colors: ["#333333", "#555544", "#223344"],
+                tags: ["GRS", "No Label", "Ecorresponsable"]
+            },
+            {
+                id: 2,
+                name: "KI0179 - Mochila táctica blanda, estilo urbano",
+                category: "mochilas",
+                brand: "Kimood (TopTex)",
+                price: "22.17 €",
+                weight: "170 g/m²",
+                desc: "100 % poliéster. Mochila táctica de estilo urbano con sistema de fijación MOLLE. Inspirado en el cross-training y con aire militar. Bolsillo delantero, gran panel para escudo y bolsillos laterales.",
+                img: "https://cdn.toptex.com/pictures/KI0179_2022.jpg",
+                colors: ["#111111"],
+                tags: ["VEGAN", "Sistema MOLLE", "Urbano"]
+            },
+            {
+                id: 3,
+                name: "BG370 - Mochila Ramble",
+                category: "mochilas",
+                brand: "BagBase (TopTex)",
+                price: "12.83 €",
+                weight: "Standard",
+                desc: "100 % poliéster reciclado con certificación GRS. Bolsillo superior con cremallera para objetos de valor. Bolsillo delantero con cremallera. Bolsillos laterales elásticos. Compartimento interior acolchado para ordenador portátil (hasta 14'').",
+                img: "https://cdn.toptex.com/pictures/BG370_2026.jpg",
+                colors: ["#1a1a1a", "#999999", "#556b2f", "#1e3f66"],
+                tags: ["GRS", "Económico", "Portátil"]
+            },
+            {
+                id: 4,
+                name: "SWPANTSM - Sweat Pants Man",
+                category: "pantalones",
+                brand: "JHK",
+                price: "Consultar tarifa",
+                weight: "290 g/m²",
+                desc: "Pantalón de chándal con corte recto de hombre en algodón y poliéster reciclado con cintura elástica, cordón ajustable a tono y bolsillos laterales.",
+                img: "https://s3-eu-west-1.amazonaws.com/resources.jhktshirt.com/pictures/catalogue/jhktshirt_swpantsm_0.jpg",
+                colors: ["#111111", "#0b3b17", "#555555"],
+                tags: ["Hombre", "Algodón", "Reciclado"]
+            },
+            {
+                id: 5,
+                name: "SWPANTS240 - Sweat Pants Cuff French Terry",
+                category: "pantalones",
+                brand: "JHK",
+                price: "Consultar tarifa",
+                weight: "235-240 g/m²",
+                desc: "Pantalón de chándal unisex con tejido felpa sin perchar en algodón y poliéster reciclado con cintura elástica y puños en bajo.",
+                img: "https://s3-eu-west-1.amazonaws.com/resources.jhktshirt.com/pictures/catalogue/jhktshirt_swpants240_0.jpg",
+                colors: ["#111111", "#0b3b17", "#777777", "#ffffff", "#ffb6c1", "#20b2aa"],
+                tags: ["Unisex", "French Terry", "Puños ajustados"]
+            },
+            {
+                id: 6,
+                name: "TSUAOVER240 - Camiseta Over Relaxed Fit",
+                category: "camisetas",
+                brand: "JHK",
+                price: "Consultar tarifa",
+                weight: "240 g/m²",
+                desc: "Camiseta oversize de manga corta unisex con corte relaxed, cuello conolé 1x1, costuras laterales y doble costura en cuello, mangas y bajo.",
+                img: "https://cdn.toptex.com/packshots/PS_NS352_WHITE.png?w=3800",
+                colors: ["#ffffff", "#111111", "#581845", "#0b3b17", "#cccccc", "#444444"],
+                tags: ["100% Algodón", "Oversize", "2 etiquetas"]
+            },
+            {
+                id: 7,
+                name: "SP304 - Camiseta ecorresponsable slub oversize mujer",
+                category: "camisetas",
+                brand: "Spasso (TopTex)",
+                price: "7.10 €",
+                weight: "160 g/m²",
+                desc: "Fabricada con algodón orgánico, más ecológico y ético. Corte oversize para un estilo desenfadado. Aspecto flameado que aporta textura visual y un acabado auténtico.",
+                img: "https://cdn.toptex.com/packshots/PS_SP304_WHITE.png?w=3800",
+                colors: ["#ffffff", "#333333", "#d8bfd8"],
+                tags: ["GOTS", "OEKO-TEX", "Orgánico"]
+            },
+            {
+                id: 8,
+                name: "NS360 - Camiseta ringer ecorresponsable hombre",
+                category: "camisetas",
+                brand: "Native Spirit (TopTex)",
+                price: "Consultar tarifa",
+                weight: "180 g/m²",
+                desc: "No label: 100% personalizable según tu marca. Algodón orgánico peinado para una mayor suavidad. Cuello y puños contrastados con un efecto lavado muy moderno.",
+                img: "https://cdn.toptex.com/packshots/PS_NS360_IVORY-WASHEDBLACK.png?w=3800",
+                colors: ["#333333", "#555555", "#aa3333"],
+                tags: ["GOTS", "OEKO-TEX", "VEGAN"]
+            },
+            {
+                id: 9,
+                name: "NS361 - Camiseta ringer ecorresponsable mujer",
+                category: "camisetas",
+                brand: "Native Spirit (TopTex)",
+                price: "Consultar tarifa",
+                weight: "180 g/m²",
+                desc: "No label: 100% personalizable según tu marca. Algodón orgánico peinado para un tacto extra suave. Detalles contrastados con efecto lavado para un estilo vintage.",
+                img: "https://cdn.toptex.com/packshots/PS_NS361_IVORY-WASHEDBLACK.png?w=3800",
+                colors: ["#ffffff", "#222222", "#888888", "#d35400"],
+                tags: ["GOTS", "Vintage", "Ecológico"]
+            },
+            {
+                id: 10,
+                name: "SWSHORTSM - Sweat Shorts Man",
+                category: "pantalones",
+                brand: "JHK",
+                price: "Consultar tarifa",
+                weight: "290 g/m²",
+                desc: "Pantalón de chándal corto de hombre en algodón y poliéster reciclado con cintura elástica, cordón ajustable a tono y 3 bolsillos.",
+                img: "https://s3-eu-west-1.amazonaws.com/resources.jhktshirt.com/pictures/sku/jhktshirt_swshortsm_gm.jpg?version=1611651600",
+                colors: ["#111111", "#0b3b17", "#666666"],
+                tags: ["Shorts", "Verano", "Reciclado"]
+            }
+        ];
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-zinc-400 transition-all flex flex-col justify-between group shadow-xs";
+                
+                card.innerHTML = `
+                    <div class="relative overflow-hidden h-64 bg-zinc-100 flex items-center justify-center p-4">
+                        <img src="${product.img}" alt="${product.name}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-zinc-800 text-xs font-bold px-3 py-1 rounded-full border border-zinc-200 shadow-xs">${product.brand}</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-wrap gap-1 mb-2">
+                                ${product.tags.map(t => `<span class="text-[10px] bg-zinc-100 text-zinc-700 px-2 py-0.5 rounded font-medium">${t}</span>`).join('')}
+                            </div>
+                            <h3 class="font-bold text-lg mb-2 text-zinc-900 group-hover:text-zinc-600 transition-colors">${product.name}</h3>
+                            <p class="text-zinc-600 text-xs line-clamp-2 mb-4">${product.desc}</p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-400 block">Precio ref:</span>
+                                <span class="font-bold text-zinc-900 text-sm">${product.price}</span>
+                            </div>
+                            <button onclick="showProductDetail(${product.id})" class="bg-zinc-100 hover:bg-zinc-900 hover:text-white text-zinc-900 text-xs font-semibold px-4 py-2.5 rounded-xl transition-all">
+                                Ver Ficha <i class="fa-solid fa-chevron-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-zinc-900', 'text-white');
+                btn.classList.add('bg-white', 'text-zinc-700', 'border', 'border-zinc-200');
+            });
+            event.target.classList.remove('bg-white', 'text-zinc-700', 'border', 'border-zinc-200');
+            event.target.classList.add('bg-zinc-900', 'text-white');
+            renderProducts(category);
+        }
+
+        function showProductDetail(id) {
+            const product = products.find(p => p.id === id);
+            const container = document.getElementById('product-detail-content');
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="rounded-2xl overflow-hidden h-96 bg-zinc-100 border border-zinc-200 flex items-center justify-center p-4">
+                        <img src="${product.img}" alt="${product.name}" class="w-full h-full object-contain">
+                    </div>
+                </div>
+                <div class="flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-zinc-500 font-bold text-xs uppercase tracking-wider">${product.brand}</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-zinc-900 mt-1 mb-3">${product.name}</h2>
+                        <p class="text-zinc-600 text-sm leading-relaxed mb-4">${product.desc}</p>
+                        
+                        <div class="space-y-3 py-4 border-y border-zinc-200">
+                            <div class="flex items-center text-sm">
+                                <span class="text-zinc-400 w-32 font-medium">Gramaje:</span>
+                                <span class="font-semibold text-zinc-800">${product.weight}</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="text-zinc-400 w-32 font-medium">Etiquetado:</span>
+                                <span class="font-semibold text-zinc-800">Disponible para marcaje y personalización</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="text-zinc-400 w-32 font-medium">Colores:</span>
+                                <div class="flex gap-1.5 mt-1">
+                                    ${product.colors.map(c => `<span class="w-5 h-5 rounded-full border border-zinc-300 inline-block" style="background-color: ${c};"></span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-zinc-500">Tarifa orientativa:</span>
+                            <span class="text-xl font-bold text-zinc-900">${product.price}</span>
+                        </div>
+                        <button onclick="showPage('contact')" class="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-3.5 rounded-xl transition-all shadow-md text-center">
+                            Solicitar este producto personalizado
+                        </button>
+                    </div>
+                </div>
+            `;
+            showPage('detail');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('¡Solicitud enviada con éxito! El equipo de Wodreset procesará tu propuesta gráfica y se pondrá en contacto contigo.');
+            showPage('home');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
